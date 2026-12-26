@@ -1151,6 +1151,15 @@ code, pre, .mono {
   flex-grow: 1;
 }
 
+.loop-desc code {
+  font-size: 0.8125rem;
+  padding: 1px 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+}
+
 .loop-snippet {
   margin: 0;
   padding: 11px 12px;
