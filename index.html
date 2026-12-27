@@ -85,7 +85,7 @@
         <div class="hero-top">
           <div class="status-pill">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>GitOps-native CLI &amp; MCP server · Apache 2.0 · <a class="alt-link" href="https://github.com/trikorai/trikor/releases/tag/v0.1.3" target="_blank" rel="noopener noreferrer">v0.1.3</a></span>
+            <span>GitOps-native CLI &amp; MCP server · Apache 2.0 · <a class="alt-link" href="https://github.com/trikorai/trikor/releases/tag/v0.3.2" target="_blank" rel="noopener noreferrer">v0.3.2</a></span>
           </div>
 
           <h1>Kubernetes rightsizing that stays in Git.</h1>
@@ -160,9 +160,10 @@
           <div class="pr-header">
             <div class="pr-title-row">
               <h2 class="pr-title">
-                <span>chore(resources): rightsize payments-api in prod</span>
+                <span>trikor: rightsize payments-api (prod) — requested-resource cost change ~-$24.82/mo</span>
                 <span class="pr-number">#142</span>
               </h2>
+              <span class="example-label" title="An illustration of trikor's PR format, not a real customer PR">Example</span>
               <span class="pr-open-badge">
                 <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                   <path d="M1.5 3.25a2.25 2.25 0 1 1 3 2.122v5.256a2.251 2.251 0 1 1-1.5 0V5.372A2.25 2.25 0 0 1 1.5 3.25Zm5.677-.177L9.573.677A.25.25 0 0 1 10 .854V2.5h1A2.5 2.5 0 0 1 13.5 5v5.628a2.251 2.251 0 1 1-1.5 0V5a1 1 0 0 0-1-1h-1v1.646a.25.25 0 0 1-.427.177L7.177 3.427a.25.25 0 0 1 0-.354ZM3.75 2.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm0 9.5a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Zm8.25.75a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Z"/>
@@ -171,11 +172,11 @@
               </span>
             </div>
             <div class="pr-meta">
-              <strong>trikor[bot]</strong>
+              <strong>ci-bot</strong>
               <span>wants to merge 1 commit into</span>
               <span class="branch-pill">main</span>
               <span>from</span>
-              <span class="branch-pill">trikor/rightsize-payments-api</span>
+              <span class="branch-pill">trikor/prod-payments-api-3f9c1a</span>
             </div>
           </div>
 
@@ -189,8 +190,8 @@
             </div>
             <div class="diff-stats tabular">
               <span class="diff-tag">Helm</span>
-              <span class="stat-add">+2</span>
-              <span class="stat-del">−2</span>
+              <span class="stat-add">+3</span>
+              <span class="stat-del">−3</span>
             </div>
           </div>
 
@@ -251,11 +252,17 @@
                   <td class="diff-sign"></td>
                   <td class="diff-code">  <span class="tok-key">limits:</span></td>
                 </tr>
-                <tr>
+                <tr class="diff-del">
                   <td class="diff-ln">24</td>
+                  <td class="diff-ln"></td>
+                  <td class="diff-sign">-</td>
+                  <td class="diff-code">    <span class="tok-key">memory:</span> <span class="hl-del">1536Mi</span>  <span class="tok-cmt"># no CPU limit on purpose</span></td>
+                </tr>
+                <tr class="diff-add">
+                  <td class="diff-ln"></td>
                   <td class="diff-ln">24</td>
-                  <td class="diff-sign"></td>
-                  <td class="diff-code">    <span class="tok-key">memory:</span> <span class="tok-num">1536Mi</span>  <span class="tok-cmt"># burst cap preserved; no CPU limit</span></td>
+                  <td class="diff-sign">+</td>
+                  <td class="diff-code">    <span class="tok-key">memory:</span> <span class="hl-add">768Mi</span>  <span class="tok-cmt"># no CPU limit on purpose</span></td>
                 </tr>
               </tbody>
             </table>
@@ -292,6 +299,10 @@
                   <span class="cost-val-est">-$24.82/mo</span>
                 </div>
                 <div class="cost-line">
+                  <span class="cost-key">nodes freed (estimate, this PR alone):</span>
+                  <span class="cost-val-na">0 · the autoscaler decides</span>
+                </div>
+                <div class="cost-line">
                   <span class="cost-key">verified billing:</span>
                   <span class="cost-val-na">unavailable</span>
                 </div>
@@ -306,7 +317,7 @@
             <span class="rollback-badge">Rollback:</span>
             <span>run</span>
             <code>git revert &lt;merge-sha&gt;</code>
-            <span>and let ArgoCD / Flux reconcile. Zero cluster state to unwind.</span>
+            <span>and let ArgoCD / Flux reconcile, or let <code>trikor verify --rollback</code> open the revert PR. Zero cluster state to unwind.</span>
           </div>
         </article>
       </div>
@@ -361,6 +372,52 @@
       </div>
     </section>
 
+    <!-- Demo -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">See it run</span>
+          <h2 class="section-title">46 seconds on a live cluster.</h2>
+          <p class="section-desc">Real output from trikor v0.3.1 on a kind lab: reasons for every value, a colored PR diff, a QoS warning for a BestEffort pod, and post-merge verification.</p>
+        </div>
+        <video class="demo-video" controls muted loop playsinline preload="metadata" poster="demo-poster.jpg" aria-label="Terminal demo of trikor recommend, pr and verify">
+          <source src="demo.webm" type="video/webm">
+          <source src="demo.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <!-- Honest savings -->
+    <section class="section" id="honest">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">New in v0.3</span>
+          <h2 class="section-title">Savings you can defend.</h2>
+          <p class="section-desc">Lower requests only cut the bill when a whole node goes away. trikor says so, and lets you start without any cluster access.</p>
+        </div>
+        <div class="loop-grid loop-grid-two">
+          <article class="loop-card">
+            <div class="loop-card-top">
+              <span class="loop-stage">Node estimate</span>
+            </div>
+            <h3 class="loop-cmd-title">Will it actually free a node?</h3>
+            <p class="loop-desc">trikor replays the autoscaler’s scale-down check on a read-only snapshot of your nodes and pods, before and after the change, and credits only the difference. Nodes already freeable today are never claimed; constraints it can’t model keep their node.</p>
+            <pre class="loop-snippet"><code>nodes: none freed (estimate: the changes leave
+slack on existing nodes)</code></pre>
+          </article>
+          <article class="loop-card">
+            <div class="loop-card-top">
+              <span class="loop-stage">Zero cluster access</span>
+            </div>
+            <h3 class="loop-cmd-title">GitHub Action</h3>
+            <p class="loop-desc">One updating PR comment with the requested-resource cost change and missing requests/limits, from the manifests alone. No kubeconfig, no secrets; forks get annotations instead.</p>
+            <pre class="loop-snippet"><code><span class="snip-dim">-</span> <span class="snip-cmd">uses: trikorai/trikor@v0.3.2</span>
+  with: {paths: deploy/}</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- The Full Loop -->
     <section class="section" id="how-it-works">
       <div class="container">
@@ -377,9 +434,9 @@
               <span class="loop-stage">Before merge</span>
             </div>
             <h3 class="loop-cmd-title">trikor check</h3>
-            <p class="loop-desc">CI cost guardrail before merge (no cluster needed). Fails PRs that add oversized requests or violate team policy.</p>
-            <pre class="loop-snippet"><code><span class="snip-dim">$</span> <span class="snip-cmd">trikor check --base main deploy/</span>
-<span class="snip-ok">✓</span> exit 0 · no regressions</code></pre>
+            <p class="loop-desc">CI cost guardrail before merge (no cluster needed), also as a GitHub Action. Flags missing requests and fails PRs over your cost budget.</p>
+            <pre class="loop-snippet"><code><span class="snip-dim">$</span> <span class="snip-cmd">trikor check --base origin/main deploy/</span>
+<span class="snip-ok">trikor check: PASS</span></code></pre>
           </article>
 
           <article class="loop-card">
@@ -390,7 +447,7 @@
             <h3 class="loop-cmd-title">trikor pr</h3>
             <p class="loop-desc">Exact ArgoCD / Flux / Helm / Kustomize PR with minimal diff. Dry-run until you pass <code>--create-pr</code>; comments preserved.</p>
             <pre class="loop-snippet"><code><span class="snip-dim">$</span> <span class="snip-cmd">trikor pr --repo . --create-pr</span>
-<span class="snip-ok">✓</span> PR #142 opened (+2 −2)</code></pre>
+    PR: github.com/acme/gitops/pull/142</code></pre>
           </article>
 
           <article class="loop-card">
@@ -401,7 +458,7 @@
             <h3 class="loop-cmd-title">trikor verify</h3>
             <p class="loop-desc">Post-merge regression check against the live cluster. Flags OOM kills, throttling spikes, or restarts with a revert pointer.</p>
             <pre class="loop-snippet"><code><span class="snip-dim">$</span> <span class="snip-cmd">trikor verify --baseline pr.md</span>
-<span class="snip-ok">✓</span> verified · 0 OOM · exit 0</code></pre>
+<span class="snip-ok">trikor verify: VERIFIED</span></code></pre>
           </article>
         </div>
       </div>
@@ -413,7 +470,7 @@
         <div class="section-header">
           <span class="section-kicker">Security &amp; trust</span>
           <h2 class="section-title">Built for skeptical platform teams.</h2>
-          <p class="section-desc">Least privilege by construction. Nothing leaves your network or touches your cluster without your explicit merge.</p>
+          <p class="section-desc">Least privilege by construction. Read-only against your cluster; the only write is a Git PR you choose to open.</p>
         </div>
 
         <div class="trust-grid">
@@ -426,7 +483,7 @@
             </div>
             <div class="trust-body">
               <h3>Read-only RBAC</h3>
-              <p>Requires only <code>get</code>, <code>list</code>, and <code>watch</code> on workload metadata. Never reads secrets, never patches pods.</p>
+              <p>Requires only <code>get</code>, <code>list</code>, and <code>watch</code> on workloads, pods and nodes. Never reads secrets, never patches anything in the cluster.</p>
             </div>
           </div>
 
@@ -438,8 +495,8 @@
               </svg>
             </div>
             <div class="trust-body">
-              <h3>Dry-run &amp; zero-outbound by default</h3>
-              <p>No telemetry, no SaaS control plane, no phone-home calls. Writes nothing until you explicitly pass a PR target.</p>
+              <h3>Dry-run &amp; no telemetry</h3>
+              <p>No SaaS control plane, no phone-home. It talks only to your Kubernetes API, Prometheus and Git host; chart downloads are opt-in. Nothing is pushed until you pass <code>--create-pr</code>.</p>
             </div>
           </div>
 

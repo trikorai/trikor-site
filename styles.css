@@ -1380,3 +1380,37 @@ code, pre, .mono {
   font-size: 0.75rem;
   color: #52525b;
 }
+
+/* Example label on the illustrative PR card */
+.example-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--amber);
+  background: var(--amber-bg);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-radius: 999px;
+}
+
+.demo-video {
+  display: block;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.loop-grid-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 860px) {
+  .loop-grid-two {
+    grid-template-columns: 1fr;
+  }
+}
+
