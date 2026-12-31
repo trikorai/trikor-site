@@ -859,6 +859,45 @@ code, pre, .mono {
   color: var(--text-tertiary);
 }
 
+.pr-receipts {
+  padding: 10px 20px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.pr-receipts summary {
+  cursor: pointer;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.receipt-lines {
+  margin: 10px 0 6px;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  line-height: 1.5;
+}
+
+.receipt-lines code {
+  padding: 1px 5px;
+  background: #18181b;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-primary);
+}
+
+.receipt-guard,
+.receipt-note {
+  color: var(--text-tertiary);
+}
+
+.receipt-note {
+  margin: 0;
+}
+
 .pr-rollback {
   display: flex;
   flex-wrap: wrap;
@@ -908,6 +947,7 @@ code, pre, .mono {
   .pr-header,
   .diff-file-bar,
   .pr-panel,
+  .pr-receipts,
   .pr-rollback {
     padding-left: 14px;
     padding-right: 14px;

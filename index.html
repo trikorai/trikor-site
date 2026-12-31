@@ -85,7 +85,7 @@
         <div class="hero-top">
           <div class="status-pill">
             <span class="status-dot" aria-hidden="true"></span>
-            <span>GitOps-native CLI &amp; MCP server · Apache 2.0 · <a class="alt-link" href="https://github.com/trikorai/trikor/releases/tag/v0.3.2" target="_blank" rel="noopener noreferrer">v0.3.2</a></span>
+            <span>GitOps-native CLI &amp; MCP server · Apache 2.0 · <a class="alt-link" href="https://github.com/trikorai/trikor/releases/tag/v0.4.0" target="_blank" rel="noopener noreferrer">v0.4.0</a></span>
           </div>
 
           <h1>Kubernetes rightsizing that stays in Git.</h1>
@@ -313,11 +313,21 @@
             </div>
           </div>
 
+          <details class="pr-receipts">
+            <summary>How these numbers were computed</summary>
+            <ul class="receipt-lines">
+              <li><code>payments-api/app</code> CPU request: p95 142m × 1.15 → 165m; proposed 250m <span class="receipt-guard">(capped at the per-PR reduction limit, maxReductionPerPR)</span></li>
+              <li><code>payments-api/app</code> memory request: max(p99, peak) 584Mi × 1.2 → 704Mi; proposed 768Mi <span class="receipt-guard">(capped at the per-PR reduction limit, maxReductionPerPR)</span></li>
+              <li><code>payments-api/app</code> memory limit: equal-to-request → lowered to 768Mi</li>
+            </ul>
+            <p class="receipt-note">Each value is observed usage (per basis) × (1 + headroom), rounded; the notes name each safety rule that changed it.</p>
+          </details>
+
           <div class="pr-rollback">
             <span class="rollback-badge">Rollback:</span>
             <span>run</span>
             <code>git revert &lt;merge-sha&gt;</code>
-            <span>and let ArgoCD / Flux reconcile, or let <code>trikor verify --rollback</code> open the revert PR. Zero cluster state to unwind.</span>
+            <span>and let ArgoCD / Flux reconcile, or let <code>trikor verify --rollback --pr 142</code> prepare the revert PR, checked against Git to undo only trikor’s own change. Zero cluster state to unwind.</span>
           </div>
         </article>
       </div>
@@ -391,7 +401,7 @@
     <section class="section" id="honest">
       <div class="container">
         <div class="section-header">
-          <span class="section-kicker">New in v0.3</span>
+          <span class="section-kicker">New in v0.4</span>
           <h2 class="section-title">Savings you can defend.</h2>
           <p class="section-desc">Lower requests only cut the bill when a whole node goes away. trikor says so, and lets you start without any cluster access.</p>
         </div>
@@ -401,7 +411,7 @@
               <span class="loop-stage">Node estimate</span>
             </div>
             <h3 class="loop-cmd-title">Will it actually free a node?</h3>
-            <p class="loop-desc">trikor replays the autoscaler’s scale-down check on a read-only snapshot of your nodes and pods, before and after the change, and credits only the difference. Nodes already freeable today are never claimed; constraints it can’t model keep their node.</p>
+            <p class="loop-desc">trikor replays the autoscaler’s scale-down check on a read-only snapshot of your nodes and pods, before and after the change, and credits only the difference. It follows the autoscaler’s eviction rules: PodDisruptionBudgets, <code>safe-to-evict</code> and <code>do-not-disrupt</code> annotations, scale-down-disabled nodes. Nodes already freeable today are never claimed, and every blocker is named.</p>
             <pre class="loop-snippet"><code>nodes: none freed (estimate: the changes leave
 slack on existing nodes)</code></pre>
           </article>
@@ -410,8 +420,8 @@ slack on existing nodes)</code></pre>
               <span class="loop-stage">Zero cluster access</span>
             </div>
             <h3 class="loop-cmd-title">GitHub Action</h3>
-            <p class="loop-desc">One updating PR comment with the requested-resource cost change and missing requests/limits, from the manifests alone. No kubeconfig, no secrets; forks get annotations instead.</p>
-            <pre class="loop-snippet"><code><span class="snip-dim">-</span> <span class="snip-cmd">uses: trikorai/trikor@v0.3.2</span>
+            <p class="loop-desc">One updating PR comment with the requested-resource cost change and missing requests/limits, from the manifests alone. No kubeconfig, no secrets; forks get annotations instead. The Action verifies trikor’s release signature before it runs.</p>
+            <pre class="loop-snippet"><code><span class="snip-dim">-</span> <span class="snip-cmd">uses: trikorai/trikor@v0.4.0</span>
   with: {paths: deploy/}</code></pre>
           </article>
         </div>
